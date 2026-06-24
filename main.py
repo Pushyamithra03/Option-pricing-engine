@@ -1,38 +1,13 @@
-from src.utils import get_stock_data
-from src.volatility import historical_volatility
 from src.black_scholes import call_price
-from src.visualization import plot_stock_price
+from src.monte_carlo import monte_carlo_call
+from src.binomial_tree import binomial_call
 
-ticker = "AAPL"
-
-data = get_stock_data(
-    ticker,
-    "2020-01-01",
-    "2025-01-01"
-)
-
-prices = data["Close"].squeeze().values
-
-S = float(prices[-1])
-
-vol = historical_volatility(prices)
-
-K = S
+S = 100
+K = 100
 T = 1
 r = 0.05
+sigma = 0.2
 
-price = call_price(
-    S,
-    K,
-    T,
-    r,
-    vol
-)
-
-print("Ticker:", ticker)
-print("Current Price:", round(S, 2))
-print("Volatility:", round(vol, 4))
-print("Call Option Price:", round(price, 4))
-
-# Plot after data has been created
-plot_stock_price(data, ticker)
+print("Black-Scholes :", round(call_price(S,K,T,r,sigma),4))
+print("Monte Carlo   :", round(monte_carlo_call(S,K,T,r,sigma),4))
+print("Binomial Tree :", round(binomial_call(S,K,T,r,sigma),4))
